@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit the width of a phone screen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- "defer" runs app.js only after the page has loaded -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>To-Do App</h1>
+
+    <!-- Using a form means the Enter key works as well as the Add button -->
+    <form id="task-form">
+      <label for="task-input">New task</label>
+      <div class="input-row">
+        <input type="text" id="task-input" placeholder="e.g. Buy milk" autocomplete="off">
+        <button type="submit">Add</button>
+      </div>
+    </form>
+
+    <!-- aria-pressed marks the current filter, for screen readers and style.css -->
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="active" aria-pressed="false">Active</button>
+      <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+    </div>
+
+    <!-- app.js fills this list with tasks -->
+    <ul id="task-list" aria-label="Tasks"></ul>
+  </main>
+</body>
+</html>

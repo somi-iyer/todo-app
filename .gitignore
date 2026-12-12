@@ -1,0 +1,10 @@
+# Personal files from the Claude Code file map (do not commit)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Common junk
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
