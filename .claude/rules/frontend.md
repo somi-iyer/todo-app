@@ -11,3 +11,4 @@ paths:
 - Use `const` and `let`, never `var`.
 - Add a short comment above each function explaining what it does.
 - Make the layout work on a phone screen as well as a desktop.
+- Use a dark color theme, with text that is easy to read against its background.

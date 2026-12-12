@@ -1,14 +1,16 @@
 /* Colors used across the app. Change them here to restyle everything. */
 :root {
-  --accent: #2563eb;
-  --accent-dark: #1d4ed8;
-  --background: #f3f4f6;
-  --card: #ffffff;
-  --text: #1f2937;
-  --muted: #6b7280;
-  --danger: #b91c1c;
+  color-scheme: dark; /* darkens built-in parts like checkboxes and scrollbars */
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --on-color: #111827; /* dark text for use on top of accent or danger colors */
+  --background: #111827;
+  --card: #1f2937;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --danger: #fca5a5;
   --border: #8b929e;
-  --divider: #e5e7eb;
+  --divider: #374151;
 }
 
 /* Include padding and borders in element widths, so sizes are predictable */
@@ -24,7 +26,7 @@ body {
   font-family: system-ui, sans-serif;
 }
 
-/* The white card: full width on phones, at most 560px on larger screens */
+/* The card: full width on phones, at most 560px on larger screens */
 main {
   max-width: 560px;
   margin: 24px auto;
@@ -56,7 +58,14 @@ input[type="text"] {
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
+  background: var(--background);
+  color: var(--text);
   font: inherit;
+}
+
+/* The example text shown while the box is empty */
+input::placeholder {
+  color: var(--muted);
 }
 
 button {
@@ -64,14 +73,14 @@ button {
   border: none;
   border-radius: 8px;
   background: var(--accent);
-  color: white;
+  color: var(--on-color);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
 button:hover {
-  background: var(--accent-dark);
+  background: var(--accent-hover);
 }
 
 /* Clear outline for people navigating with the keyboard */
@@ -106,7 +115,7 @@ button:focus-visible {
 .filters button[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent);
-  color: white;
+  color: var(--on-color);
 }
 
 /* ---------- Task list ---------- */
@@ -164,5 +173,5 @@ button:focus-visible {
 
 .delete-button:hover {
   background: var(--danger);
-  color: white;
+  color: var(--on-color);
 }
