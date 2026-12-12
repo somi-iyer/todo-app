@@ -1,12 +1,49 @@
-# To-Do App Starter Kit for Claude Code
+# To-Do App
 
-This folder is the configuration skeleton from the "Claude Code Architecture" cheat sheet.
-There is no app code yet. Claude Code will build it with you.
+A small to-do list web app built with plain HTML, CSS and JavaScript, as a practice project for Claude Code.
+It started from the configuration skeleton in the "Claude Code Architecture" cheat sheet.
+
+## Features
+
+- Add a task
+- Mark a task complete or incomplete
+- Delete a task (immediately, with no undo)
+- Filter by All, Active or Completed
+- Tasks are saved in your browser, so they survive a page refresh
+
+## How to run
+
+Double-click `src/index.html` to open it in your browser. There is nothing to install.
+
+Or use a local server (needs Python), then open http://localhost:8000:
+
+```powershell
+python -m http.server 8000 --directory src
+```
+
+## Where your tasks are saved
+
+Tasks are saved in the browser's `localStorage`, not in a file or online.
+
+- Each browser has its own list. So do the double-clicked file and the `http://localhost:8000` version.
+- Clearing your browser's site data deletes your tasks. Private (Incognito) windows lose them when closed.
+- Using the app in two tabs at once can overwrite changes, because each tab keeps its own copy.
+
+### Tasks disappear when you close Chrome?
+
+Chrome may be set to delete saved site data on closing. To check, open `chrome://settings/content/siteData`.
+If "Delete data sites have saved to your device when you close all windows" is selected, either:
+
+- select "Allow sites to save data on your device" (this applies to all websites), or
+- keep that setting, add `http://localhost:8000` to the sites allowed to save data, and use the local server above.
 
 ## What each file does
 
 | File | Layer | Shared via Git? |
 |---|---|---|
+| `src/index.html` | App: page structure | Yes |
+| `src/style.css` | App: styling | Yes |
+| `src/app.js` | App: behavior and saving | Yes |
 | `CLAUDE.md` | Instructions: project context and working style | Yes |
 | `CLAUDE.local.md` | Instructions: your personal notes | No (gitignored) |
 | `.claude/rules/frontend.md` | Instructions: path-scoped rules (applies to `src/`) | Yes |
@@ -37,7 +74,7 @@ The `cmd /c` wrapper is there because you are on native Windows.
 Claude Code already has its own file tools, so this server is just a safe, simple example to see MCP working.
 If you do not want to install Node.js, delete `.mcp.json` and continue. Nothing else depends on it.
 
-## Starter prompts (use them in this order)
+## Starter prompts (used to build this app, in this order)
 
 1. `Read CLAUDE.md and the rules in .claude/rules. Summarize what you understand in 5 bullets, then propose a build plan. Do not write code yet.`
 2. `Looks good. Build feature 1 (add a task) only, then tell me how to test it.`
